@@ -27,6 +27,9 @@
 /* No PX4IO processor present */
 #define PX4_MFT_HW_SUPPORTED_PX4_MFT_PX4IO 0
 
+/* Unused pin PE4 for bootloader VBUS check */
+#define GPIO_OTGFS_VBUS         (GPIO_INPUT|GPIO_FLOAT|GPIO_PORTE|GPIO_PIN4)
+
 #define BOARD_ADC_USB_CONNECTED (1)
 #define BOARD_ADC_USB_VALID     (1)
 #define BOARD_ADC_SERVO_VALID   (1)
