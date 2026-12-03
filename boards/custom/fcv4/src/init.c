@@ -173,23 +173,6 @@ __EXPORT int board_app_initialize(uintptr_t arg)
 		led_on(LED_RED);
 	}
 
-#ifdef CONFIG_MMCSD
-	/* Mount the SDIO-based MMC/SD block driver */
-	/* First, get an instance of the SDIO interface */
-	struct sdio_dev_s *sdio_dev = sdio_initialize(0); // SDIO_SLOTNO 0 Only one slot
-
-	if (!sdio_dev) {
-		syslog(LOG_ERR, "[boot] Failed to initialize SDIO slot %d\n", 0);
-	}
-
-	if (mmcsd_slotinitialize(0, sdio_dev) != OK) {
-		syslog(LOG_ERR, "[boot] Failed to bind SDIO to the MMC/SD driver\n");
-	}
-
-	/* Assume that the SD card is inserted.  What choice do we have? */
-	sdio_mediachange(sdio_dev, true);
-#endif /* CONFIG_MMCSD */
-
 	/* Configure the HW based on the manifest */
 
 	px4_platform_configure();
