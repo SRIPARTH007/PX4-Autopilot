@@ -1,0 +1,34 @@
+name: Build CustomFCv4 PX4
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - custom-fcv4
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container: ghcr.io/px4/px4-dev:v1.17.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build PX4 Bootloader and Firmware
+        shell: bash
+        run: |
+          git config --global --add safe.directory ${GITHUB_WORKSPACE}
+          make custom_fcv4_bootloader
+          cp build/custom_fcv4_bootloader/custom_fcv4_bootloader.bin boards/custom/fcv4/extras/custom_fcv4_bootloader.bin
+          make custom_fcv4_default
+          arm-none-eabi-objcopy -I binary -O ihex --change-addresses 0x08020000 build/custom_fcv4_default/custom_fcv4_default.bin build/custom_fcv4_default/custom_fcv4_default.hex
+          arm-none-eabi-objcopy -I binary -O ihex --change-addresses 0x08000000 boards/custom/fcv4/extras/custom_fcv4_bootloader.bin build/custom_fcv4_default/custom_fcv4_bootloader.hex
+      - name: Upload PX4 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CustomFCv4-PX4
+          path: |
+            build/custom_fcv4_default/custom_fcv4_default.px4
+            build/custom_fcv4_default/custom_fcv4_default.bin
+            build/custom_fcv4_default/custom_fcv4_default.hex
+            build/custom_fcv4_default/custom_fcv4_bootloader.hex

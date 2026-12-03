@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# board specific sensors init
+#------------------------------------------------------------------------------
+# Internal ICM-42688-P on SPI3
+icm42688p -s -b 3 start
+
+# Internal BMI088 on SPI2
+bmi088 -A -s -b 2 start
+bmi088 -G -s -b 2 start
+
+# Internal BMP388/BMP390 barometers on I2C4 and I2C1
+bmp388 -I -b 4 start
+bmp388 -I -b 1 start

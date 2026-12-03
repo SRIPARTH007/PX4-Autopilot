@@ -1,0 +1,13 @@
+{
+    "board_id": 2104,
+    "magic": "CustomFCv4",
+    "description": "Firmware for Custom FC v4 board",
+    "image": "",
+    "build_time": 0,
+    "summary": "CustomFCv4",
+    "version": "0.1",
+    "image_size": 0,
+    "image_maxsize": 1966080,
+    "git_identity": "",
+    "board_revision": 0
+}
