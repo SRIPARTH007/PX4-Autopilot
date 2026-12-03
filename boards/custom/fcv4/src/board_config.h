@@ -27,6 +27,12 @@
 /* No PX4IO processor present */
 #define PX4_MFT_HW_SUPPORTED_PX4_MFT_PX4IO 0
 
+/* No analog battery ADC wired */
+#define BOARD_NUMBER_BRICKS             0
+#define ADC_BATTERY_VOLTAGE_CHANNEL     (-1)
+#define ADC_BATTERY_CURRENT_CHANNEL     (-1)
+#define ADC_CHANNELS                    0
+
 /* Unused pin PE4 for bootloader VBUS check */
 #define GPIO_OTGFS_VBUS         (GPIO_INPUT|GPIO_FLOAT|GPIO_PORTE|GPIO_PIN4)
 
